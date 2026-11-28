@@ -1,0 +1,13 @@
+# Byte code and caches left behind by running the tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Packaging output
+build/
+dist/
+*.egg-info/
+
+# Local environments
+.venv/
+venv/
