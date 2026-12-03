@@ -34,6 +34,8 @@ class Cue:
 
 # Convert the four time fields on a timing line into milliseconds
 def to_ms(hours, minutes, seconds, millis):
+    if int(millis) >= 1000:
+        raise ValueError("milliseconds field must be under 1000")
     return ((int(hours) * 60 + int(minutes)) * 60 + int(seconds)) * 1000 + int(millis)
 
 
