@@ -69,6 +69,10 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(cues, [])
         self.assertEqual(findings, [])
 
+    def test_non_string_input_is_rejected(self):
+        with self.assertRaises(TypeError):
+            parse_srt(None)
+
 
 if __name__ == "__main__":
     unittest.main()

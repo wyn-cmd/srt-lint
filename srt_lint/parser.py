@@ -49,6 +49,8 @@ def short(text, limit=60):
 
 # Parse SRT text into a list of cues plus any structural problems found on the way
 def parse_srt(data):
+    if not isinstance(data, str):
+        raise TypeError("subtitle data must be a string")
     # Normalise newlines and drop a byte order mark so the rest of the parser is simple
     text = data.replace("\r\n", "\n").replace("\r", "\n")
     if text.startswith("\ufeff"):
